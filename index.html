@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Foodie — Ratia | Cafe, Fast Food &amp; Celebration Spot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Playfair+Display+SC:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary: #DC2626;
+      --color-primary-dark: #B91C1C;
+      --color-on-primary: #FFFFFF;
+      --color-secondary: #F87171;
+      --color-accent: #A16207;
+      --color-accent-bg: #FEF3C7;
+      --color-background: #FEF2F2;
+      --color-surface: #FFFFFF;
+      --color-foreground: #450A0A;
+      --color-muted: #7F1D1D;
+      --color-muted-bg: #F0EDF1;
+      --color-border: #FECACA;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-card: 0 10px 30px -10px rgba(69, 10, 10, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Karla', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--color-foreground);
+      background: var(--color-background);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Playfair Display SC', Georgia, serif;
+      margin: 0;
+      line-height: 1.18;
+      letter-spacing: 0.02em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible {
+      outline: 3px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(254, 242, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.25);
+    }
+    .brand-sub {
+      display: block;
+      font-family: 'Karla', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .nav-links a {
+      padding: 8px 4px;
+      transition: color 200ms ease;
+    }
+    .nav-links a:hover { color: var(--color-primary); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 2px solid transparent;
+      transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+      box-shadow: 0 8px 18px rgba(220, 38, 38, 0.25);
+    }
+    .btn-primary:hover { background: var(--color-primary-dark); }
+    .btn-outline {
+      background: var(--color-surface);
+      color: var(--color-foreground);
+      border-color: var(--color-border);
+    }
+    .btn-outline:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .btn-accent {
+      background: var(--color-accent);
+      color: #FFFFFF;
+    }
+    .btn-accent:hover { background: #854D0E; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 36px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .hero-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--color-background);
+      border: 1px solid var(--color-border);
+      color: var(--color-muted);
+    }
+    .pill-gold {
+      background: var(--color-accent-bg);
+      border-color: #FDE68A;
+      color: #78350F;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      color: var(--color-foreground);
+    }
+    .hero p.lead {
+      margin: 0;
+      font-size: 17px;
+      color: #6B2121;
+      max-width: 56ch;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-panel {
+      background: linear-gradient(155deg, #DC2626 0%, #991B1B 65%, #450A0A 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-panel::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(254, 242, 242, 0.08);
+      top: -60px;
+      right: -50px;
+      pointer-events: none;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      display: block;
+    }
+    .stat-label {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    /* Sections */
+    section { padding: 36px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .section-head h2 {
+      font-size: clamp(24px, 3.4vw, 34px);
+    }
+    .section-sub {
+      margin: 6px 0 0;
+      color: #6B2121;
+      max-width: 60ch;
+    }
+
+    /* Filter tabs */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-foreground);
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 200ms ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--color-primary);
+      color: #FFFFFF;
+      border-color: var(--color-primary);
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .menu-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(69, 10, 10, 0.06);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card);
+      border-color: var(--color-secondary);
+    }
+    .menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .menu-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-accent);
+      background: var(--color-accent-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .menu-card h3 {
+      font-size: 20px;
+      margin-top: 8px;
+    }
+    .menu-card p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #6B2121;
+    }
+    .menu-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--color-border);
+    }
+    .price-note {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-muted);
+    }
+
+    /* Tray bar */
+    .tray-bar {
+      margin-top: 20px;
+      background: var(--color-surface);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Info + Online Presence Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .info-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(69, 10, 10, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--color-background);
+      border: 1px solid var(--color-border);
+      color: var(--color-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .source-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .source-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--color-background);
+      border: 1px solid var(--color-border);
+    }
+    .status-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-ok { background: #DCFCE7; color: #166534; }
+    .status-note { background: #FEF3C7; color: #92400E; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(69, 10, 10, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--color-border);
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--color-foreground);
+      background: #FFFBFB;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--color-foreground);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+      display: none;
+      z-index: 60;
+      max-width: 340px;
+    }
+    .toast.show { display: block; }
+
+    footer {
+      border-top: 1px solid var(--color-border);
+      padding: 24px 0 36px;
+      font-size: 14px;
+      color: #6B2121;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .hero-card, .hero-panel { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top" aria-label="Dr. Foodie Ratia Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+            <path d="M7 2v20" />
+            <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">Dr. Foodie</span>
+          <span class="brand-sub">Ratia, Haryana</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#menu">Menu</a>
+        <a href="#presence">Reviews &amp; Social</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="tel:+919012191313">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          Call
+        </a>
+        <button class="btn btn-primary" type="button" id="openOrderModal">Book / Order</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div>
+            <div class="pill-row">
+              <span class="pill pill-gold">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                </svg>
+                4.3 / 5 Local Rating
+              </span>
+              <span class="pill">Open Daily: 10:00 AM – 10:30 PM</span>
+            </div>
+            <h1 style="margin-top: 16px;">Fast Bites, Pizzas &amp; Cozy Hangouts in Ratia</h1>
+            <p class="lead" style="margin-top: 12px;">
+              Right opposite Dhot Hospital on Tohana Road, <strong>Dr. Foodie</strong> serves fresh pizzas, creamy pastas, loaded sandwiches, paneer tikka, rolls, and celebration cakes with quick, friendly service.
+            </p>
+          </div>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#menu">Explore Menu Highlights</a>
+            <a class="btn btn-accent" href="https://www.google.com/maps/search/?api=1&query=Dr.+Foodie+Tohana+Road+Opposite+Dhot+Hospital+Ratia+Haryana+125051" target="_blank" rel="noopener noreferrer">
+              Open in Google Maps
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Quick Restaurant Facts">
+          <div>
+            <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9;">Verified Snapshot</span>
+            <h2 style="margin-top: 8px; font-size: 28px; color: #FFFFFF;">Dr. Foodie · Ratia</h2>
+            <p style="margin: 8px 0 0; opacity: 0.92;">Tohana Road, Opposite Dhot Hospital, Shakti Nagar, Ratia, Fatehabad, Haryana 125051</p>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <span class="stat-value">4.3 ★</span>
+              <span class="stat-label">Google / Directory Avg.</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">10 AM – 10:30 PM</span>
+              <span class="stat-label">Monday – Sunday</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">Fast Service</span>
+              <span class="stat-label">Highlighted by diners</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-value">+91 90121 91313</span>
+              <span class="stat-label">Direct Takeaway / Table</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="section-head">
+        <div>
+          <h2>Menu Highlights</h2>
+          <p class="section-sub">Popular categories reported across local listings. Tap items to build an inquiry list, then call or share directly.</p>
+        </div>
+        <div class="filter-row" role="tablist" aria-label="Menu Categories">
+          <button class="filter-btn active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="mains">Pizzas &amp; Pastas</button>
+          <button class="filter-btn" type="button" data-filter="snacks">Snacks &amp; Rolls</button>
+          <button class="filter-btn" type="button" data-filter="bakery">Sandwiches &amp; Cakes</button>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+
+      <div class="tray-bar" aria-live="polite">
+        <div>
+          <strong>Order / Inquiry Tray:</strong>
+          <span id="traySummary">No items selected yet — add items from the menu above.</span>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-outline" type="button" id="clearTrayBtn">Clear</button>
+          <button class="btn btn-primary" type="button" id="reviewTrayBtn">Send / Preview Inquiry</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="presence">
+      <div class="section-head">
+        <div>
+          <h2>Online Presence &amp; Customer Sentiment</h2>
+          <p class="section-sub">Verified listings and review takeaways from Google Maps / local directories.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h3>What Diners Highlight</h3>
+          <div class="info-row">
+            <span class="icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </span>
+            <div>
+              <strong>Quick Turnaround &amp; Fast Service</strong>
+              <p style="margin: 2px 0 0; font-size: 14px; color: #6B2121;">Frequently praised for prompt preparation for quick bites and evening snacks.</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </span>
+            <div>
+              <strong>Cozy Vibe &amp; Small Celebrations</strong>
+              <p style="margin: 2px 0 0; font-size: 14px; color: #6B2121;">Friendly staff and a casual atmosphere suited for hangouts, birthdays, and small meetups.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Web, Maps &amp; Instagram Check</h3>
+          <div class="source-list">
+            <div class="source-item">
+              <div>
+                <strong>Google Maps Listing</strong>
+                <div style="font-size: 13px; color: #6B2121;">Opp. Dhot Hospital, Tohana Rd · ~4.3★</div>
+              </div>
+              <a class="status-badge status-ok" href="https://www.google.com/maps/search/?api=1&query=Dr.+Foodie+Tohana+Road+Opposite+Dhot+Hospital+Ratia+Haryana+125051" target="_blank" rel="noopener noreferrer">View Map</a>
+            </div>
+            <div class="source-item">
+              <div>
+                <strong>Justdial &amp; Restaurant Guru</strong>
+                <div style="font-size: 13px; color: #6B2121;">Verified address, hours &amp; phone (+91 90121 91313)</div>
+              </div>
+              <a class="status-badge status-ok" href="https://restaurant-guru.in/Dr-foodie-Ratia" target="_blank" rel="noopener noreferrer">Open Listing</a>
+            </div>
+            <div class="source-item">
+              <div>
+                <strong>Instagram Presence</strong>
+                <div style="font-size: 13px; color: #6B2121;">No public Instagram handle indexed yet for Dr. Foodie Ratia</div>
+              </div>
+              <span class="status-badge status-note">Not Indexed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="info-card">
+        <div class="section-head" style="margin-bottom: 8px;">
+          <div>
+            <h2>Visit Dr. Foodie in Ratia</h2>
+            <p class="section-sub">Tohana Road, Opposite Dhot Hospital, Shakti Nagar, Ratia, Fatehabad, Haryana 125051</p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a class="btn btn-primary" href="tel:+919012191313">Call +91 90121 91313</a>
+            <button class="btn btn-outline" type="button" id="copyAddressBtn">Copy Address</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
+      <span><strong>Dr. Foodie · Ratia</strong> — Tohana Road, Opp. Dhot Hospital, Ratia, Haryana</span>
+      <span>Built from verified Google/local directory details · Open 10:00 AM – 10:30 PM</span>
+    </div>
+  </footer>
+
+  <!-- In-page Inquiry Modal (no alert/confirm/prompt) -->
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 id="modalTitle">Table / Takeaway Inquiry</h3>
+        <button type="button" id="closeModalBtn" aria-label="Close dialog" style="border: 1px solid var(--color-border); background: var(--color-background); border-radius: 10px; min-width: 40px; min-height: 40px; font-weight: 700;">✕</button>
+      </div>
+      <form id="inquiryForm">
+        <div class="field">
+          <label for="custName">Your Name</label>
+          <input id="custName" type="text" required placeholder="e.g. Aman Sharma" />
+        </div>
+        <div class="field">
+          <label for="visitType">Visit Type</label>
+          <select id="visitType">
+            <option value="Dine-In / Table">Dine-In / Small Celebration</option>
+            <option value="Takeaway Pickup">Takeaway Pickup (Tohana Road)</option>
+            <option value="Cake / Party Order">Cake / Custom Party Order</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="orderNotes">Selected Items &amp; Timing</label>
+          <textarea id="orderNotes" rows="3" placeholder="e.g. Veg Cheese Pizza, Pasta, 7:30 PM"></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button class="btn btn-outline" type="button" id="cancelModalBtn">Cancel</button>
+          <button class="btn btn-primary" type="submit">Prepare Call / Inquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const MENU_ITEMS = [
+      { id: 'veg-pizza', category: 'mains', tag: 'Popular', name: 'Vegetable & Cheese Pizza', desc: 'Loaded mozzarella and fresh veggie toppings baked crisp for dine-in or takeaway.' },
+      { id: 'creamy-pasta', category: 'mains', tag: 'Chef Pick', name: 'Signature Creamy Pasta', desc: 'Rich, saucy pasta tossed with herbs and veggies — a local hangout favorite.' },
+      { id: 'paneer-tikka', category: 'snacks', tag: 'Hot Bite', name: 'Paneer Tikka & Starters', desc: 'Spiced, smoky paneer bites and crisp fast-food starters served fresh.' },
+      { id: 'rolls', category: 'snacks', tag: 'Quick Bite', name: 'Stuffed Rolls & Wraps', desc: 'Warm, flavorful rolls packed with spiced fillings for fast grab-and-go.' },
+      { id: 'sandwich', category: 'bakery', tag: 'Cafe Classic', name: 'Grilled Club Sandwiches', desc: 'Golden toasted sandwiches layered with cheese, veggies, and house sauces.' },
+      { id: 'cakes', category: 'bakery', tag: 'Celebrations', name: 'Fresh Cakes & Baked Treats', desc: 'Celebration cakes and baked items ready for birthdays and small gatherings.' }
+    ];
+
+    const tray = new Map();
+    const menuGrid = document.getElementById('menuGrid');
+    const traySummary = document.getElementById('traySummary');
+    const toastEl = document.getElementById('toast');
+    const modal = document.getElementById('orderModal');
+    const orderNotes = document.getElementById('orderNotes');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+    }
+
+    function renderMenu(filter = 'all') {
+      const items = filter === 'all' ? MENU_ITEMS : MENU_ITEMS.filter(i => i.category === filter);
+      menuGrid.innerHTML = items.map(item => {
+        const qty = tray.get(item.id) || 0;
+        return `
+          <article class="menu-card">
+            <div>
+              <div class="menu-top">
+                <span class="menu-tag">${item.tag}</span>
+                <span style="font-size:12px;font-weight:700;color:#7F1D1D;">${qty > 0 ? qty + ' in tray' : 'Freshly Made'}</span>
+              </div>
+              <h3>${item.name}</h3>
+              <p>${item.desc}</p>
+            </div>
+            <div class="menu-foot">
+              <span class="price-note">In-store menu pricing</span>
+              <button class="btn btn-outline" style="min-height:40px;padding:6px 14px;" data-add="${item.id}">+ Add</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateTray() {
+      if (tray.size === 0) {
+        traySummary.textContent = 'No items selected yet — add items from the menu above.';
+        return;
+      }
+      const parts = [];
+      for (const [id, count] of tray.entries()) {
+        const found = MENU_ITEMS.find(i => i.id === id);
+        if (found) parts.push(`${found.name} x${count}`);
+      }
+      traySummary.textContent = parts.join(' · ');
+    }
+
+    menuGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-add]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-add');
+      tray.set(id, (tray.get(id) || 0) + 1);
+      const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+      renderMenu(activeFilter);
+      updateTray();
+      showToast('Added to inquiry tray.');
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMenu(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById('clearTrayBtn').addEventListener('click', () => {
+      tray.clear();
+      const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+      renderMenu(activeFilter);
+      updateTray();
+      showToast('Tray cleared.');
+    });
+
+    function openModal() {
+      if (tray.size > 0) {
+        const parts = [];
+        for (const [id, count] of tray.entries()) {
+          const found = MENU_ITEMS.find(i => i.id === id);
+          if (found) parts.push(`${found.name} x${count}`);
+        }
+        orderNotes.value = parts.join(', ');
+      }
+      modal.classList.add('open');
+    }
+    function closeModal() { modal.classList.remove('open'); }
+
+    document.getElementById('openOrderModal').addEventListener('click', openModal);
+    document.getElementById('reviewTrayBtn').addEventListener('click', openModal);
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const type = document.getElementById('visitType').value;
+      closeModal();
+      showToast(`Ready for ${name} (${type})! Call +91 90121 91313 to confirm.`);
+    });
+
+    document.getElementById('copyAddressBtn').addEventListener('click', async () => {
+      const addr = 'Dr. Foodie, Tohana Road, Opposite Dhot Hospital, Shakti Nagar, Ratia, Fatehabad, Haryana 125051';
+      try {
+        await navigator.clipboard.writeText(addr);
+        showToast('Address copied to clipboard.');
+      } catch {
+        showToast(addr);
+      }
+    });
+
+    renderMenu();
+  </script>
+</body>
+</html>
